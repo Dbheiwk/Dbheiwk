@@ -17,15 +17,23 @@ A factor model that reads the SEC 13F filings of a curated panel of fund manager
 
 **The model.** *Conviction* measures how hard the managers who own a stock are betting on it, scaled down by $(1 - \lambda f_i)$ where $f_i$ is the share of holders trimming. *Consensus* measures how many managers agree. Stocks are ranked on a blend and sized in proportion to score inside a 1% to 7% band:
 
-$$\text{Score}_i = w_C\,\text{Conviction}_i + w_S\,\text{Consensus}_i$$
+```math
+\text{Score}_i = w_C\cdot \text{Conviction}_i + w_S\cdot \text{Consensus}_i
+```
 
-$$w_i = \text{clip}\left(\frac{s_i}{\sum_j s_j},\ 1\%,\ 7\%\right)$$
+```math
+w_i = \text{clip}\left(\frac{s_i}{\sum_j s_j},\ 1\%,\ 7\%\right)
+```
 
 **The test.** Signal quality is the information coefficient: the rank correlation between this quarter's score and next quarter's return, with a t stat across quarters.
 
-$$\text{IC}_t = \rho_{\text{Spearman}}\left(\text{Score}_{i,t},\ r_{i,t+1}\right)$$
+```math
+\text{IC}_t = \rho_{\text{Spearman}}\left(\text{Score}_{i,t},\ r_{i,t+1}\right)
+```
 
-$$t = \frac{\overline{\text{IC}}}{\sigma_{\text{IC}}/\sqrt{T}}$$
+```math
+t = \frac{\overline{\text{IC}}}{\sigma_{\text{IC}}/\sqrt{T}}
+```
 
 <sub>Backtest: 10 years (2015 to 2026), 1,992 filings, 50 managers</sub>
 
