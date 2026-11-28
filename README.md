@@ -1,4 +1,4 @@
-<img src="assets/banner.svg" alt="Daniel Bernadiner. I build iOS apps and quantitative investment tools." width="100%">
+<img src="assets/banner.svg?v=3" alt="Daniel Bernadiner. I build iOS apps and quantitative investment tools." width="100%">
 
 I build things. I founded [Orator](https://theoratorapp.com), an AI public speaking coach used by hundreds of people, built a 13F investment engine as a quantitative developer, and ship websites for small business clients. I grew up in Misgav, Israel, and won a Science Olympiad along the way.
 
